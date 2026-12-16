@@ -1,12 +1,17 @@
 package com.vault.play.Entity;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 
 @Entity
 @Table(name = "usuario")
+@Builder
+@AllArgsConstructor
 public class Usuarios {
+
     @Id
-    @GeneratedValue (strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_usuario")
     private Long id;
 
@@ -19,13 +24,10 @@ public class Usuarios {
     @Column(name = "password", nullable = false, length = 260)
     private String password;
 
-
-
-    public Usuarios(){
-
+    public Usuarios() {
     }
 
-    public Usuarios(String nombre, String email, String password){
+    public Usuarios(String nombre, String email, String password) {
         this.nombre = nombre;
         this.email = email;
         this.password = password;
@@ -47,12 +49,12 @@ public class Usuarios {
         this.nombre = nombre;
     }
 
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
     public String getEmail() {
         return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 
     public String getPassword() {
